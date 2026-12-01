@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
+
 :root{--accent:#c96b2c;--accent2:#f0a35b;--ink:#4b382c;--paper:#fff8ee;--line:#ead4b7}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff3e2 0%,#f7e5cc 48%,#fffaf2 100%);color:var(--ink);font-family:'Cairo',sans-serif}
 .container{width:min(950px,calc(100% - 28px));margin:32px auto 55px;text-align:center}
@@ -95,240 +96,344 @@ img,video,iframe{max-width:100%;}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important;}
 }
+
+
+/* نافذة الترحيب والتشجيع */
+.welcome-overlay{position:fixed;inset:0;background:rgba(39,29,21,.62);display:flex;
+align-items:center;justify-content:center;padding:16px;z-index:99999;animation:welcomeFade .35s ease}
+.welcome-card{position:relative;width:min(480px,100%);padding:32px 22px 27px;text-align:center;
+background:linear-gradient(145deg,#fffaf1,#edf5ff);border:2px dashed #e5a66b;border-radius:23px;
+box-shadow:0 16px 45px rgba(40,27,15,.25);animation:welcomePop .45s ease}
+.welcome-close{position:absolute;top:10px;left:12px;width:36px;height:36px;border:0;border-radius:50%;
+background:#f3e4d0;color:#76563d;font-size:25px;line-height:1;cursor:pointer}
+.welcome-card .welcome-stars{font-size:30px;margin-bottom:8px}
+.welcome-card h2{color:#c96b2c;font-size:clamp(1.25rem,4vw,1.65rem);margin:8px 0 14px}
+.welcome-card p{color:#4b382c;font-size:1rem;line-height:2;margin:8px 0}
+.welcome-card .welcome-pride{color:#c96b2c;font-weight:900;font-size:1.12rem;margin-top:13px}
+.lesson-unavailable{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;
+border:1.5px dashed #e4a66d;border-radius:9px;background:#fff;color:#5c4737;font-weight:600}
+.coming-soon{font-size:.78rem;color:#a4876d;font-weight:400;white-space:nowrap}
+.topics-section .year-header>div{gap:12px}
+@keyframes welcomeFade{from{opacity:0}to{opacity:1}}
+@keyframes welcomePop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:600px){.welcome-card{padding:29px 16px 23px}.welcome-card p{font-size:.92rem}.lesson-unavailable{font-size:.86rem;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){.welcome-overlay,.welcome-card{animation:none}}
+
 </style>
 </head>
 <body>
+
+<!-- نافذة التشجيع: تظهر عند دخول المنصة ويمكن إغلاقها بعلامة × -->
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-card">
+    <button class="welcome-close" type="button" onclick="closeWelcome()" aria-label="إغلاق">×</button>
+    <div class="welcome-stars">🌟 🏆 🌟</div>
+    <h2 id="welcomeTitle">بالتوفيق والنجاح يا أبطال!</h2>
+    <p>ثِقُوا بِأَنْفُسِكُمْ، فَأَنْتُمْ قَادِرُونَ عَلَى النَّجَاحِ وَالتَّمَيُّزِ.</p>
+    <p>اجتهدوا، ركّزوا، ولا تستسلموا.</p>
+    <p>نتمنى لكم كل التوفيق والنجاح في اختباراتكم.</p>
+    <div class="welcome-pride">أنتم تستطيعون... وبكم نفتخر ❤️</div>
+    <div class="welcome-stars" style="margin-top:12px">✨ 📚 ✨</div>
+  </div>
+</div>
+
 <div class="container">
-<a class="back-btn" href="../index.html"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
-<div style="clear:both"></div>
+  <a class="back-btn" href="../index.html"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+  <div style="clear:both"></div>
+  <header class="page-header">
+    <h1><i class="fas fa-graduation-cap"></i> دروسي للمتوسط</h1>
+    <p class="subtitle">اختر السنة الدراسية، ثم المادة، ثم الدرس</p>
+  </header>
 
-<header class="page-header">
-<h1><i class="fas fa-graduation-cap"></i> دروسي للمتوسط</h1>
-<p class="subtitle">اختَر السنة الدراسية، ثم المادة، ثم الدرس</p>
-</header>
+  
+    <section class="year-section">
+      <div class="year-header" role="button" tabindex="0"
+           onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
+        <div><i class="fas fa-book-open main-icon"></i> الأولى متوسط (1AM)</div>
+        <i class="fas fa-chevron-down arrow-icon"></i>
+      </div>
+      <div class="subjects-list">
+        
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-landmark"></i> التاريخ</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1WV6PIX0wNjb9wNDXD8ANLYXXMH8T-i8x/view?usp=drivesdk" target="_blank" rel="noopener"><span>الخطوات المنهجية لدراسة الآثار القديمة</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1hO7aGJT-mlPmgFwBNoV1OmItpgC4xTmQ/view?usp=drive_link" target="_blank" rel="noopener"><span>كرونولوجيا عصور ما قبل التاريخ</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/18ab4f4m1GsNBS5en9orW4rg6BPhBg-Cu/view?usp=drive_link" target="_blank" rel="noopener"><span>كرونولوجيا عصور ما قبل التاريخ 2</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-book-quran"></i> التربية الإسلامية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1QbwcYFIsqLrZk30mHYzWxN5kisYbddqc/view?usp=drive_link" target="_blank" rel="noopener"><span>سورة طارق</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1cPC2_z8HvDFzlz7Xv2a0RhEkE9XzcXkB/view?usp=drive_link" target="_blank" rel="noopener"><span>الايمان بالله</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/148wFVA81EwaMrRehJDuo8nefUx-eO6_o/view?usp=drive_link" target="_blank" rel="noopener"><span>الطهارة</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-earth-africa"></i> الجغرافيا</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1PdgprTwy7kS2hPxe_iiBdwn42Sjc_Vp6/view?usp=drivesdk" target="_blank" rel="noopener"><span>الإحداثيات الجغرافية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/Ihdatiat/" target="_blank" rel="noopener"><span>اكتشف كوكب الأرض</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/Khtl/" target="_blank" rel="noopener"><span>اكتشف الاحداثيات</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1R9mSD4VgrbpkgFq3HLFUIgLpxtN2Cz_R/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثانية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1seVt6VlkZhIqlCigEuGrRQB4wlr1iQK4/view?usp=drive_link" target="_blank" rel="noopener"><span>تأقلم الانسان</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://wissemlea3-byte.github.io/geoam/" target="_blank" rel="noopener"><span>للاستئناس</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-scale-balanced"></i> التربية المدنية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1Ap6x-_WzbENqc54ixvTraer8VfM5WpEp/view?usp=drivesdk" target="_blank" rel="noopener"><span>التنوع الثقافي</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1aSejcdcYyj8rRldU_y9jNg1rEAVC9DeJ/view?usp=drive_link" target="_blank" rel="noopener"><span>تقبل الأخر</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1p3KQ-8TSTUAWDxpEFQjZ9phEvHy5ITDY/view?usp=drive_link" target="_blank" rel="noopener"><span>العنف والتمييز العنصري</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-dna"></i> العلوم الطبيعية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1krKR6bYMwaHZYqeYl7yEbK-it4RW5Gyu/view?usp=drivesdk" target="_blank" rel="noopener"><span>الإنسان والصحة</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-atom"></i> العلوم الفيزيائية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1u4mvIZyRWzkY-wodsi2O8AOLxcYYh6nL/view?usp=drivesdk" target="_blank" rel="noopener"><span>الدارة الكهربائية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1Yu2vUoZNZNgvOEo9YlDlxfMrATk3fhrK/view?usp=drive_link" target="_blank" rel="noopener"><span>اشتعال مصباح التوهج</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1brPyEYf_eEdW_EdscSNSsoe3mHJ4C-4_/view?usp=drive_link" target="_blank" rel="noopener"><span>الظواهر الكهربائية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1V8RRVEHs6y2GNamwS_sCEp0uLmnKDhYy?usp=drive_link" target="_blank" rel="noopener"><span>فيديوهات شرح</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+      </div>
+    </section>
+    <section class="year-section">
+      <div class="year-header" role="button" tabindex="0"
+           onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
+        <div><i class="fas fa-book main-icon"></i> الثانية متوسط (2AM)</div>
+        <i class="fas fa-chevron-down arrow-icon"></i>
+      </div>
+      <div class="subjects-list">
+        
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-landmark"></i> التاريخ</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1oAc6EqOJAFYiIVci-0_1DgEWDkqe1Fbd/view?usp=drivesdk" target="_blank" rel="noopener"><span>دراسة الوثيقة التاريخية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/18B0EjKZsX-T_LY-X7YnwrjMpd2A-dq5g/view?usp=drivesdk" target="_blank" rel="noopener"><span>ميادين تحوّل المجتمع الإسلامي</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/Tarikh/" target="_blank" rel="noopener"><span>أسئلة Quiz</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1eVbxJUUC6VvMYxryUU3vscD6x-i965S1/view?usp=drive_link" target="_blank" rel="noopener"><span>مرحلة التقديم</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/12BUerUD3u0LpB7sRIWLs-u4k5plGOZd6/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثالثة</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-scale-balanced"></i> التربيةالمدنية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/19MKDfOYgMaF_sJWB3M1Oo8cDheBNlUrE/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية التعليمية الأولى</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1j8VYXVZHwAp3iOFXSsXYspLB8Msp5Q54/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية التعليمية الثانية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1idNbNU4xZi1RJ56UH1YIdDfCQn4Cx8RO/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية التعليمية الثالثة</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-earth-africa"></i> الجغرافيا</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1JtesSzUW-J8c-iKaW2T8TmXzIzqViIoJ/view?usp=drivesdk" target="_blank" rel="noopener"><span>الوضعية الأولى</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/asie1/" target="_blank" rel="noopener"><span>أسئلة Quiz</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1V3qR031pzabMUfwydW5j9GWC2w71ZS6R/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثانية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1M3Ig0-Y1tINuupKS_0-to9ujN-foCbnV/view?usp=drive_link" target="_blank" rel="noopener"><span>خريطة التضاريس</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1Rhv_QDWM206mL1e-x1p4EvN5uhHV1HZ5/view?usp=drive_link" target="_blank" rel="noopener"><span>مصطلحات</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1zToLQbTa32Erx0zJQlWjnEtdQA26O2Nd/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثالثة</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-book-quran"></i> التربية الإسلامية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1HYoHu1gk7jP05Ot4Fi_Ya3Q945hcmhBs/view?usp=drive_link" target="_blank" rel="noopener"><span>سورة المطففين</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1SgQeyEwFopc_8njFf0ypyTyMCHfTRhsP/view?usp=drive_link" target="_blank" rel="noopener"><span>الإيمان بالملائكة</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1jNyRSeC16tynouz7reE13PLBSDtodDuk/view?usp=drive_link" target="_blank" rel="noopener"><span>الزكاة</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-atom"></i> العلوم الفيزيائية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/12cHIi2gXvtXpoi7cbSRj67NRwFWQqs21/view?usp=drive_link" target="_blank" rel="noopener"><span>درس الفيزياء</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1HvLhTSXJXc9ExVUQcVTQ20-Txj12WJ1K?usp=drive_link" target="_blank" rel="noopener"><span>فيديوهات لتبسيط المفاهيم</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-dna"></i> العلوم الطبيعية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1EaUcJLYusvReZDWfDosUCiQSV_wmT1qU/view?usp=drivesdk" target="_blank" rel="noopener"><span>الوسط الحي وخصائصه</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1H-ApSgGHLrb8-rRabhlX_-pzbgUyJrcy/view?usp=drivesdk" target="_blank" rel="noopener"><span>العلاقة القائمة بين الكائنات الحية في أوساطها</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+      </div>
+    </section>
+    <section class="year-section">
+      <div class="year-header" role="button" tabindex="0"
+           onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
+        <div><i class="fas fa-graduation-cap main-icon"></i> الثالثة متوسط (3AM)</div>
+        <i class="fas fa-chevron-down arrow-icon"></i>
+      </div>
+      <div class="subjects-list">
+        
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-landmark"></i> التاريخ</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1NEN7FHWzAG9tkYP8ELQ_1rSpisjYzMmD/view?usp=drive_link" target="_blank" rel="noopener"><span>دراسة خريطة تاريخية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/17DhELaemJIVR09-PWcd01LV418CI9JWr/view?usp=drive_link" target="_blank" rel="noopener"><span>نشأة الدولة العثمانية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1TO5TUfLiRXAepsn-JRq9VtOYkqhhZsb6/view?usp=drive_link" target="_blank" rel="noopener"><span>فتح القسطنطينية</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-scale-balanced"></i> التربيةالمدنية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/17TzjpLzT01hl774vK1Mixh7gO6nfNU7p/view?usp=drive_link" target="_blank" rel="noopener"><span>التراث الوطتي والعالمي</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1usgeyVB35XnV1Zxjjiz1WvosLQRO7zaP/view?usp=drive_link" target="_blank" rel="noopener"><span>المحميات الطبيعية</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-earth-africa"></i> الجغرافيا</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1cTUvMf-_fuXODkIerMj5DPwCMBfWADED/view?usp=drivesdk" target="_blank" rel="noopener"><span>الخصائص الطبيعية لقارة أوقيانوسيا</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1H_cwOw907-_aN7ThhumjfBo2EYnRT9GL/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثانية</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-dna"></i> العلوم الطبيعية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1LDYLgCfZB9HBCFkTfEm429cKOWS7UUvX/view?usp=drivesdk" target="_blank" rel="noopener"><span>الديناميكية الداخلية للكرة الأرضية</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1UvvxRgRPUzjtl3R6g7aE01n9sdpLmzpm/view?usp=drive_link" target="_blank" rel="noopener"><span>نشاط الظهرات</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/10zPnsjLbcQzE2N6QYVdIjp1T5oMWnzqC/view?usp=drive_link" target="_blank" rel="noopener"><span>نشاط الظهرات فيديو</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1S1KWQ4moTkoRD7DVb-OBC-0P10U4I0D2/view?usp=drive_link" target="_blank" rel="noopener"><span>ظاهرة الغوص</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-book-quran"></i> تربية اسلامية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1aq8jxr-YvbFTi3AFdDnhvbFaxVv2kes9/view?usp=drive_link" target="_blank" rel="noopener"><span>سورة عبس</span><i class="fas fa-folder-open"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/11dEDWYkW_4P3BG4ujpihU67_4vvtv7bB/view?usp=drive_link" target="_blank" rel="noopener"><span>ما دلت عليه السورة</span><i class="fas fa-folder-open"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1_AZp8QZ4h7XRb774FvSS-DBJhEKLkioJ/view?usp=drive_link" target="_blank" rel="noopener"><span>الكتب السماوية</span><i class="fas fa-folder-open"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1QIRu0CCg8gbRkKG8p3dBZ0FclN3tPKIz/view?usp=drive_link" target="_blank" rel="noopener"><span>المسارعة في الخيرات</span><i class="fas fa-folder-open"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1uTTHXjNeiOGJjYiyHzplRsH4ewxgQ_8a/view?usp=drive_link" target="_blank" rel="noopener"><span>التعرف على الصوم</span><i class="fas fa-folder-open"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1wAF7wh5gW5ZVUSQ88rZut-RCLZ-aVHIf/view?usp=drive_link" target="_blank" rel="noopener"><span>غزوة بدر الكبرى</span><i class="fas fa-folder-open"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1t87JFMuOTFmhZ5T76IXODMYu-bnEHlTE/view?usp=drive_link" target="_blank" rel="noopener"><span>التعرف على الصوم</span><i class="fas fa-folder-open"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-atom"></i> العلوم الفيزيائية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1HyMvYkj_9539Od0KsTPL8kTZyjeY6Y4W?usp=drive_link" target="_blank" rel="noopener"><span>دروس العلوم الفيزيائية</span><i class="fas fa-book"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1HyMvYkj_9539Od0KsTPL8kTZyjeY6Y4W?usp=drive_link" target="_blank" rel="noopener"><span>وظائف</span><i class="fas fa-folder-open"></i></a></div></div>
+            </div>
+      </div>
+    </section>
+    <section class="year-section">
+      <div class="year-header" role="button" tabindex="0"
+           onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
+        <div><i class="fas fa-user-graduate main-icon"></i> الرابعة متوسط (4AM)</div>
+        <i class="fas fa-chevron-down arrow-icon"></i>
+      </div>
+      <div class="subjects-list">
+        
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-landmark"></i> التاريخ</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1HSA4WIPkfFQPa2EuBBEQ3ZG3cTt318_N/view?usp=drive_link" target="_blank" rel="noopener"><span>خطوات دراسة الوثيقة التاريخة</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1FOe-YWzE-oa17wP1_Lmf0ySGJIylo9s6/view?usp=drive_link" target="_blank" rel="noopener"><span>رسالة بولينياك</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1LKw0Kgr_JnAqA_NL2Bf0pCUFS2HYIuA5/view?usp=drive_link" target="_blank" rel="noopener"><span>بيان أول نوفمبر</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-book-quran"></i> التربيةالإسلامية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1G0v1rOsq165xP-EVW6GCz_ppmgVcXuNX/view?usp=drive_link" target="_blank" rel="noopener"><span>سورة النبأ</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/10vDtGgyUHoNyN1zHwe2oOrwUTCj82BR8/view?usp=drive_link" target="_blank" rel="noopener"><span>درس سورة النبأ</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1PR6BrqtSSe0mJ2fbfSFxvi9YSp_jhS6f/view?usp=drive_link" target="_blank" rel="noopener"><span>الايمان باليوم الأخر</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/147-46jvqBTSKQDO8xu7OvS6J9SBIaJbX/view?usp=drive_link" target="_blank" rel="noopener"><span>الحج</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/19SJzCp2YPCGhwq9_kYDi9ECo42bX8DEe/view?usp=drive_link" target="_blank" rel="noopener"><span>فيديو الحج وأحكامه 1</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/13xgTGDtbTHHKUZQ6jTxnGB1hiKORwAA6/view?usp=drive_link" target="_blank" rel="noopener"><span>فتح مكة</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1Cbet2r6ZKh4_EmZSAZWFwoyBBS_7HkV-/view?usp=drive_link" target="_blank" rel="noopener"><span>الاحترام والاستئذان</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-scale-balanced"></i> التربيةالمدنية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/13R6TUI5_el-Miy_QExV8dEXBVqOsP7Uh/view?usp=drive_link" target="_blank" rel="noopener"><span>الصلح والوساطة</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1CKRy02M38azt6Y0zdFptNWv4Y9lAefaG/view?usp=drive_link" target="_blank" rel="noopener"><span>دور أجهزة القضاء</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/11SRUTbtBcRWDn53MPZfh7LH3kbolhhnK/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثالثة</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-earth-africa"></i> الجغرافيا</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1pvn41p-hiHA7kOzY92KOjWUynx7ZhCCj/view?usp=drive_link" target="_blank" rel="noopener"><span>موقع الجزائر وأهميته</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1d8BayhbJ39bdPKUmwYcy8gadVkKfbFjO/view?usp=drive_link" target="_blank" rel="noopener"><span>الخصائص الطبيعية للجزائر</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1xvQ2a8x3uCluTlx5VNxZDfT-t-chQozN/view?usp=drive_link" target="_blank" rel="noopener"><span>تأثير المناخ على الشبكة الهيدروغرافية والغطاء النباتي</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-dna"></i> العلوم الطبيعية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1NMSK2C_GG3JgOGCEeLU6-927Sy2JBH5t/view?usp=drive_link" target="_blank" rel="noopener"><span>التغذية عند الانسان</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1P9V_wVqu53UExn0qtjdZ3vN_GSGOzvDO/view?usp=drive_link" target="_blank" rel="noopener"><span>الهضم</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/edaa/" target="_blank" rel="noopener"><span>الهضم Quiz</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1AC7TcWAi8aqUIGVs0ai4VW6CeG2QKsuG/view?usp=drive_link" target="_blank" rel="noopener"><span>التغذية عند الانسان - تابع</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://wissemlea3-byte.github.io/Sci4/" target="_blank" rel="noopener"><span>التغذية والهضم ثلاثية الأبعاد</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/1F6R4X4KFpiBidQYqTB_YmfgtcPHSyJct/view?usp=drive_link" target="_blank" rel="noopener"><span>الدم والمغذيات</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://wissemlea3-byte.github.io/sciqam/" target="_blank" rel="noopener"><span>الدم ثلاثي الابعاد</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+            <div class="subject-item">
+              <div class="subject-header" role="button" tabindex="0"
+                   onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+                <span><i class="fas fa-atom"></i> العلوم الفيزيائية</span>
+                <i class="fas fa-chevron-down subject-arrow"></i>
+              </div>
+              <div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1ZGJDqp3oN4E2bsJ2EpxFmvT_I8LZUWlQ/view?usp=drive_link" target="_blank" rel="noopener"><span>درس الفيزياء</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/file/d/12R1X_jRs6h8b3wX1aLBExGzUmhD5acRm/view?usp=drive_link" target="_blank" rel="noopener"><span>درس الأمن الكهربائي</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1e-lJevs_gjGHczfoIcibpKWlJtDNuSS_?usp=drive_link" target="_blank" rel="noopener"><span>فيديوهات لتبسيط المفاهيم</span><i class="fas fa-file-pdf"></i></a></div></div>
+            </div>
+      </div>
+    </section>
 
-<section class="year-section">
-<div class="year-header" role="button" tabindex="0" onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
-<div><i class="fas fa-book-open main-icon"></i> الأولى متوسط (1AM)</div><i class="fas fa-chevron-down arrow-icon"></i>
-</div>
-<div class="subjects-list">
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-landmark"></i> التاريخ</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1WV6PIX0wNjb9wNDXD8ANLYXXMH8T-i8x/view?usp=drivesdk" target="_blank" rel="noopener"><span>الخطوات المنهجية لدراسة الآثار القديمة</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1hO7aGJT-mlPmgFwBNoV1OmItpgC4xTmQ/view?usp=drive_link" target="_blank" rel="noopener"><span>كرونولوجيا عصور ما قبل التاريخ</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/18ab4f4m1GsNBS5en9orW4rg6BPhBg-Cu/view?usp=drive_link" target="_blank" rel="noopener"><span>كرونولوجيا عصور ما قبل التاريخ 2</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-mosque"></i> التربية الإسلامية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1QbwcYFIsqLrZk30mHYzWxN5kisYbddqc/view?usp=drive_link" target="_blank" rel="noopener"><span>سورة طارق</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1cPC2_z8HvDFzlz7Xv2a0RhEkE9XzcXkB/view?usp=drive_link" target="_blank" rel="noopener"><span>الايمان بالله </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/148wFVA81EwaMrRehJDuo8nefUx-eO6_o/view?usp=drive_link" target="_blank" rel="noopener"><span>الطهارة </span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-earth-africa"></i> الجغرافيا</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1PdgprTwy7kS2hPxe_iiBdwn42Sjc_Vp6/view?usp=drivesdk" target="_blank" rel="noopener"><span>الإحداثيات الجغرافية</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/Ihdatiat/" target="_blank" rel="noopener"><span>اكتشف كوكب الأرض</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/Khtl/" target="_blank" rel="noopener"><span>اكتشف الاحداثيات</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1R9mSD4VgrbpkgFq3HLFUIgLpxtN2Cz_R/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثانية</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1seVt6VlkZhIqlCigEuGrRQB4wlr1iQK4/view?usp=drive_link" target="_blank" rel="noopener"><span>تأقلم الانسان</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://wissemlea3-byte.github.io/geoam/" target="_blank" rel="noopener"><span> للاستئناس</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-scale-balanced"></i> التربية المدنية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1Ap6x-_WzbENqc54ixvTraer8VfM5WpEp/view?usp=drivesdk" target="_blank" rel="noopener"><span>التنوع الثقافي</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1aSejcdcYyj8rRldU_y9jNg1rEAVC9DeJ/view?usp=drive_link" target="_blank" rel="noopener"><span>تقبل الأخر</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1p3KQ-8TSTUAWDxpEFQjZ9phEvHy5ITDY/view?usp=drive_link" target="_blank" rel="noopener"><span>العنف والتمييز العنصري</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-leaf"></i> العلوم الطبيعية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1krKR6bYMwaHZYqeYl7yEbK-it4RW5Gyu/view?usp=drivesdk" target="_blank" rel="noopener"><span>الإنسان والصحة</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-bolt"></i> العلوم الفيزيائية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1u4mvIZyRWzkY-wodsi2O8AOLxcYYh6nL/view?usp=drivesdk" target="_blank" rel="noopener"><span>الدارة الكهربائية</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1Yu2vUoZNZNgvOEo9YlDlxfMrATk3fhrK/view?usp=drive_link" target="_blank" rel="noopener"><span>اشتعال مصباح التوهج </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1brPyEYf_eEdW_EdscSNSsoe3mHJ4C-4_/view?usp=drive_link" target="_blank" rel="noopener"><span>الظواهر الكهربائية</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1V8RRVEHs6y2GNamwS_sCEp0uLmnKDhYy?usp=drive_link" target="_blank" rel="noopener"><span>فيديوهات شرح</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-</div>
-</section>
+  <section class="year-section topics-section">
+    <div class="year-header" role="button" tabindex="0"
+         onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
+      <div><i class="fas fa-clipboard-list main-icon"></i> مواضيع الاختبارات</div>
+      <i class="fas fa-chevron-down arrow-icon"></i>
+    </div>
+    <div class="subjects-list">
+      <div class="subject-item">
+        <div class="subject-header" role="button" tabindex="0"
+             onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)">
+          <span><i class="fas fa-file-circle-question"></i> مواضيع حسب السنة الدراسية</span>
+          <i class="fas fa-chevron-down subject-arrow"></i>
+        </div>
+        <div class="lessons-list">
+          <div class="lesson-item"><a href="https://drive.google.com/drive/folders/197C3VlqKcKDVgt7OiW0maWtk2hkTBgKl?usp=drive_link" target="_blank" rel="noopener"><span>مواضيع الأولى متوسط (1AM)</span><i class="fas fa-file-pdf"></i></a></div><div class="lesson-item"><div class="lesson-unavailable"><span>مواضيع الثانية متوسط (2AM)</span><span class="coming-soon">سيُضاف الرابط قريباً</span></div></div><div class="lesson-item"><div class="lesson-unavailable"><span>مواضيع الثالثة متوسط (3AM)</span><span class="coming-soon">سيُضاف الرابط قريباً</span></div></div><div class="lesson-item"><div class="lesson-unavailable"><span>مواضيع الرابعة متوسط (4AM)</span><span class="coming-soon">سيُضاف الرابط قريباً</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="year-section">
-<div class="year-header" role="button" tabindex="0" onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
-<div><i class="fas fa-book main-icon"></i> الثانية متوسط (2AM)</div><i class="fas fa-chevron-down arrow-icon"></i>
+  <footer>منصة دروسي للطور المتوسط</footer>
 </div>
-<div class="subjects-list">
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-landmark"></i> التاريخ</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list">
-<div class="lesson-item"><a href="https://drive.google.com/file/d/1oAc6EqOJAFYiIVci-0_1DgEWDkqe1Fbd/view?usp=drivesdk" target="_blank" rel="noopener"><span>دراسة الوثيقة التاريخية</span><i class="fas fa-file-pdf"></i></a></div>
-<div class="lesson-item"><a href="https://drive.google.com/file/d/18B0EjKZsX-T_LY-X7YnwrjMpd2A-dq5g/view?usp=drivesdk" target="_blank" rel="noopener"><span>ميادين تحوّل المجتمع الإسلامي</span><i class="fas fa-file-pdf"></i></a></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/Tarikh/" target="_blank" rel="noopener"><span>أسئلة Quiz</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lesson-item"><a href="https://drive.google.com/file/d/1eVbxJUUC6VvMYxryUU3vscD6x-i965S1/view?usp=drive_link" target="_blank" rel="noopener"><span>مرحلة التقديم</span><i class="fas fa-file-pdf"></i></a></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/12BUerUD3u0LpB7sRIWLs-u4k5plGOZd6/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثالثة</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div></div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-landmark"></i> التربيةالمدنية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/19MKDfOYgMaF_sJWB3M1Oo8cDheBNlUrE/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية التعليمية الأولى</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1j8VYXVZHwAp3iOFXSsXYspLB8Msp5Q54/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية التعليمية الثانية</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1idNbNU4xZi1RJ56UH1YIdDfCQn4Cx8RO/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية التعليمية الثالثة</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-earth-africa"></i> الجغرافيا</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1JtesSzUW-J8c-iKaW2T8TmXzIzqViIoJ/view?usp=drivesdk" target="_blank" rel="noopener"><span>الوضعية الأولى </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/asie1/" target="_blank" rel="noopener"><span>أسئلة Quiz</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1V3qR031pzabMUfwydW5j9GWC2w71ZS6R/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثانية </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1M3Ig0-Y1tINuupKS_0-to9ujN-foCbnV/view?usp=drive_link" target="_blank" rel="noopener"><span>خريطة التضاريس </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1Rhv_QDWM206mL1e-x1p4EvN5uhHV1HZ5/view?usp=drive_link" target="_blank" rel="noopener"><span>مصطلحات </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1zToLQbTa32Erx0zJQlWjnEtdQA26O2Nd/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثالثة </span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-mosque"></i> التربية الإسلامية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1HYoHu1gk7jP05Ot4Fi_Ya3Q945hcmhBs/view?usp=drive_link" target="_blank" rel="noopener"><span>سورة المطففين </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1SgQeyEwFopc_8njFf0ypyTyMCHfTRhsP/view?usp=drive_link" target="_blank" rel="noopener"><span>الإيمان بالملائكة</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1jNyRSeC16tynouz7reE13PLBSDtodDuk/view?usp=drive_link" target="_blank" rel="noopener"><span>الزكاة</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-mosque"></i> العلوم الفيزيائية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/12cHIi2gXvtXpoi7cbSRj67NRwFWQqs21/view?usp=drive_link" target="_blank" rel="noopener"><span>درس الفيزياء</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1HvLhTSXJXc9ExVUQcVTQ20-Txj12WJ1K?usp=drive_link" target="_blank" rel="noopener"><span>فيديوهات لتبسيط المفاهيم</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-leaf"></i> العلوم الطبيعية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list">
-<div class="lesson-item"><a href="https://drive.google.com/file/d/1EaUcJLYusvReZDWfDosUCiQSV_wmT1qU/view?usp=drivesdk" target="_blank" rel="noopener"><span>الوسط الحي وخصائصه</span><i class="fas fa-file-pdf"></i></a></div>
-<div class="lesson-item"><a href="https://drive.google.com/file/d/1H-ApSgGHLrb8-rRabhlX_-pzbgUyJrcy/view?usp=drivesdk" target="_blank" rel="noopener"><span>العلاقة القائمة بين الكائنات الحية في أوساطها</span><i class="fas fa-file-pdf"></i></a></div>
-</div></div>
-</div>
-</section>
 
-<section class="year-section">
-<div class="year-header" role="button" tabindex="0" onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
-<div><i class="fas fa-graduation-cap main-icon"></i> الثالثة متوسط (3AM)</div><i class="fas fa-chevron-down arrow-icon"></i>
-</div>
-<div class="subjects-list">
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-landmark"></i> التاريخ</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1NEN7FHWzAG9tkYP8ELQ_1rSpisjYzMmD/view?usp=drive_link" target="_blank" rel="noopener"><span>دراسة خريطة تاريخية</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/17DhELaemJIVR09-PWcd01LV418CI9JWr/view?usp=drive_link" target="_blank" rel="noopener"><span>نشأة الدولة العثمانية</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1TO5TUfLiRXAepsn-JRq9VtOYkqhhZsb6/view?usp=drive_link" target="_blank" rel="noopener"><span>فتح القسطنطينية</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-landmark"></i> التربيةالمدنية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/17TzjpLzT01hl774vK1Mixh7gO6nfNU7p/view?usp=drive_link" target="_blank" rel="noopener"><span>التراث الوطتي والعالمي</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1usgeyVB35XnV1Zxjjiz1WvosLQRO7zaP/view?usp=drive_link" target="_blank" rel="noopener"><span>المحميات الطبيعية</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-earth-africa"></i> الجغرافيا</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1cTUvMf-_fuXODkIerMj5DPwCMBfWADED/view?usp=drivesdk" target="_blank" rel="noopener"><span>الخصائص الطبيعية لقارة أوقيانوسيا</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1H_cwOw907-_aN7ThhumjfBo2EYnRT9GL/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثانية</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-leaf"></i> العلوم الطبيعية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1LDYLgCfZB9HBCFkTfEm429cKOWS7UUvX/view?usp=drivesdk" target="_blank" rel="noopener"><span>الديناميكية الداخلية للكرة الأرضية</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1UvvxRgRPUzjtl3R6g7aE01n9sdpLmzpm/view?usp=drive_link" target="_blank" rel="noopener"><span>نشاط الظهرات </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/10zPnsjLbcQzE2N6QYVdIjp1T5oMWnzqC/view?usp=drive_link" target="_blank" rel="noopener"><span>نشاط الظهرات فيديو </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1S1KWQ4moTkoRD7DVb-OBC-0P10U4I0D2/view?usp=drive_link" target="_blank" rel="noopener"><span>ظاهرة الغوص</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-mosque"></i> تربية اسلامية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1aq8jxr-YvbFTi3AFdDnhvbFaxVv2kes9/view?usp=drive_link" target="_blank" rel="noopener"><span>سورة عبس</span><i class="fas fa-folder-open"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/11dEDWYkW_4P3BG4ujpihU67_4vvtv7bB/view?usp=drive_link" target="_blank" rel="noopener"><span>ما دلت عليه السورة</span><i class="fas fa-folder-open"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1_AZp8QZ4h7XRb774FvSS-DBJhEKLkioJ/view?usp=drive_link" target="_blank" rel="noopener"><span>الكتب السماوية</span><i class="fas fa-folder-open"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1QIRu0CCg8gbRkKG8p3dBZ0FclN3tPKIz/view?usp=drive_link" target="_blank" rel="noopener"><span>المسارعة في الخيرات</span><i class="fas fa-folder-open"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1uTTHXjNeiOGJjYiyHzplRsH4ewxgQ_8a/view?usp=drive_link" target="_blank" rel="noopener"><span>التعرف على الصوم</span><i class="fas fa-folder-open"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1wAF7wh5gW5ZVUSQ88rZut-RCLZ-aVHIf/view?usp=drive_link" target="_blank" rel="noopener"><span>غزوة بدر الكبرى </span><i class="fas fa-folder-open"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1t87JFMuOTFmhZ5T76IXODMYu-bnEHlTE/view?usp=drive_link" target="_blank" rel="noopener"><span>التعرف على الصوم</span><i class="fas fa-folder-open"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-bolt"></i> العلوم الفيزيائية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1HyMvYkj_9539Od0KsTPL8kTZyjeY6Y4W?usp=drive_link" target="_blank" rel="noopener"><span>دروس العلوم الفيزيائية</span><i class="fas fa-book"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1HyMvYkj_9539Od0KsTPL8kTZyjeY6Y4W?usp=drive_link" target="_blank" rel="noopener"><span>وظائف</span><i class="fas fa-folder-open"></i></a></div></div>
-</div>
-</div>
-</div>
-<section class="year-section">
-<div class="year-header" role="button" tabindex="0" onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
-<div><i class="fas fa-graduation-cap main-icon"></i> الرابعة متوسط (4AM)</div><i class="fas fa-chevron-down arrow-icon"></i>
-</div>
-<div class="subjects-list">
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-landmark"></i> التاريخ</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1HSA4WIPkfFQPa2EuBBEQ3ZG3cTt318_N/view?usp=drive_link" target="_blank" rel="noopener"><span>خطوات دراسة الوثيقة التاريخة</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1FOe-YWzE-oa17wP1_Lmf0ySGJIylo9s6/view?usp=drive_link" target="_blank" rel="noopener"><span>رسالة بولينياك</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1LKw0Kgr_JnAqA_NL2Bf0pCUFS2HYIuA5/view?usp=drive_link" target="_blank" rel="noopener"><span>بيان أول نوفمبر</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subjects-list">
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-landmark"></i> التربيةالإسلامية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1G0v1rOsq165xP-EVW6GCz_ppmgVcXuNX/view?usp=drive_link" target="_blank" rel="noopener"><span>سورة النبأ</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/10vDtGgyUHoNyN1zHwe2oOrwUTCj82BR8/view?usp=drive_link" target="_blank" rel="noopener"><span>درس سورة النبأ</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1PR6BrqtSSe0mJ2fbfSFxvi9YSp_jhS6f/view?usp=drive_link" target="_blank" rel="noopener"><span>الايمان باليوم الأخر</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/147-46jvqBTSKQDO8xu7OvS6J9SBIaJbX/view?usp=drive_link" target="_blank" rel="noopener"><span>الحج </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/19SJzCp2YPCGhwq9_kYDi9ECo42bX8DEe/view?usp=drive_link" target="_blank" rel="noopener"><span>فيديو الحج وأحكامه 1</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/13xgTGDtbTHHKUZQ6jTxnGB1hiKORwAA6/view?usp=drive_link" target="_blank" rel="noopener"><span>فتح مكة </span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1Cbet2r6ZKh4_EmZSAZWFwoyBBS_7HkV-/view?usp=drive_link" target="_blank" rel="noopener"><span>الاحترام والاستئذان </span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-landmark"></i> التربيةالمدنية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/13R6TUI5_el-Miy_QExV8dEXBVqOsP7Uh/view?usp=drive_link" target="_blank" rel="noopener"><span>الصلح والوساطة</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1CKRy02M38azt6Y0zdFptNWv4Y9lAefaG/view?usp=drive_link" target="_blank" rel="noopener"><span>دور أجهزة القضاء</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/11SRUTbtBcRWDn53MPZfh7LH3kbolhhnK/view?usp=drive_link" target="_blank" rel="noopener"><span>الوضعية الثالثة</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-earth-africa"></i> الجغرافيا</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1pvn41p-hiHA7kOzY92KOjWUynx7ZhCCj/view?usp=drive_link" target="_blank" rel="noopener"><span>موقع الجزائر وأهميته</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1d8BayhbJ39bdPKUmwYcy8gadVkKfbFjO/view?usp=drive_link" target="_blank" rel="noopener"><span>الخصائص الطبيعية للجزائر</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1xvQ2a8x3uCluTlx5VNxZDfT-t-chQozN/view?usp=drive_link" target="_blank" rel="noopener"><span>تأثير المناخ على الشبكة الهيدروغرافية والغطاء النباتي</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-leaf"></i> العلوم الطبيعية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1NMSK2C_GG3JgOGCEeLU6-927Sy2JBH5t/view?usp=drive_link" target="_blank" rel="noopener"><span>التغذية عند الانسان</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1P9V_wVqu53UExn0qtjdZ3vN_GSGOzvDO/view?usp=drive_link" target="_blank" rel="noopener"><span>الهضم</span><i class="fas fa-food"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://qealessons-lgtm.github.io/edaa/" target="_blank" rel="noopener"><span>الهضم Quiz</span><i class="fas fa-food"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1AC7TcWAi8aqUIGVs0ai4VW6CeG2QKsuG/view?usp=drive_link" target="_blank" rel="noopener"><span>التغذية عند الانسان - تابع</span><i class="fas fa-food"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://wissemlea3-byte.github.io/Sci4/" target="_blank" rel="noopener"><span>التغذية والهضم ثلاثية الأبعاد</span><i class="fas fa-food"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1F6R4X4KFpiBidQYqTB_YmfgtcPHSyJct/view?usp=drive_link" target="_blank" rel="noopener"><span>الدم والمغذيات</span><i class="fas fa-food"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://wissemlea3-byte.github.io/sciqam/" target="_blank" rel="noopener"><span>الدم ثلاثي الابعاد</span><i class="fas fa-food"></i></a></div></div>
-</div>
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-mosque"></i> العلوم الفيزيائية</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/1ZGJDqp3oN4E2bsJ2EpxFmvT_I8LZUWlQ/view?usp=drive_link" target="_blank" rel="noopener"><span>درس الفيزياء</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/file/d/12R1X_jRs6h8b3wX1aLBExGzUmhD5acRm/view?usp=drive_link" target="_blank" rel="noopener"><span>درس الأمن الكهربائي</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/drive/folders/1e-lJevs_gjGHczfoIcibpKWlJtDNuSS_?usp=drive_link" target="_blank" rel="noopener"><span>فيديوهات لتبسيط المفاهيم</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-</div>
-</div>
-<section class="year-section">
-<div class="year-header" role="button" tabindex="0" onclick="toggleYear(this)" onkeydown="keyboardToggle(event,this)">
-<div><i class="fas fa-graduation-cap main-icon"></i></div><i class="fas fa-chevron-down arrow-icon"></i>
-</div>
-<div class="subjects-list">
-<div class="subject-item">
-<div class="subject-header" role="button" tabindex="0" onclick="toggleSubject(event,this)" onkeydown="keyboardSubject(event,this)"><span><i class="fas fa-landmark"></i> مواضيع</span><i class="fas fa-chevron-down subject-arrow"></i></div>
-<div class="lessons-list"><div class="lesson-item"><a href="https://drive.google.com/drive/folders/197C3VlqKcKDVgt7OiW0maWtk2hkTBgKl?usp=drive_link" target="_blank" rel="noopener"><span>الأولى متوسط</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="" target="_blank" rel="noopener"><span>الثانية متوسط</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="" target="_blank" rel="noopener"><span>الثالثة متوسط</span><i class="fas fa-file-pdf"></i></a></div></div>
-<div class="lessons-list"><div class="lesson-item"><a href="" target="_blank" rel="noopener"><span>الرابعةمتوسط</span><i class="fas fa-file-pdf"></i></a></div></div>
-</div>
-</div>
-</section>
-<footer>منصة دروسي للطور المتوسط</footer>
-</div>
 <script>
 function toggleYear(header){
- const section=header.parentElement;
- document.querySelectorAll('.year-section').forEach(s=>{if(s!==section){s.classList.remove('active');s.querySelectorAll('.subject-item').forEach(x=>x.classList.remove('active'));}});
- section.classList.toggle('active');
+  const section=header.parentElement;
+  document.querySelectorAll('.year-section').forEach(s=>{
+    if(s!==section){
+      s.classList.remove('active');
+      s.querySelectorAll('.subject-item').forEach(x=>x.classList.remove('active'));
+    }
+  });
+  section.classList.toggle('active');
 }
 function toggleSubject(event,header){
- event.stopPropagation();
- const item=header.parentElement, list=item.parentElement;
- Array.from(list.children).filter(s=>s.classList.contains('subject-item')).forEach(s=>{if(s!==item)s.classList.remove('active');});
- item.classList.toggle('active');
+  event.stopPropagation();
+  const item=header.parentElement, list=item.parentElement;
+  Array.from(list.children).filter(s=>s.classList.contains('subject-item')).forEach(s=>{
+    if(s!==item)s.classList.remove('active');
+  });
+  item.classList.toggle('active');
 }
-function keyboardToggle(event,el){if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleYear(el);}}
-function keyboardSubject(event,el){if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSubject(event,el);}}
+function keyboardToggle(event,el){
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleYear(el);}
+}
+function keyboardSubject(event,el){
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSubject(event,el);}
+}
+function closeWelcome(){
+  const welcome=document.getElementById('welcomeOverlay');
+  if(welcome)welcome.style.display='none';
+}
+document.addEventListener('keydown',function(event){
+  if(event.key==='Escape')closeWelcome();
+});
 </script>
 </body>
 </html>
